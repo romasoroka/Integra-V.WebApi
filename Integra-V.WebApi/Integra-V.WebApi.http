@@ -1,0 +1,6 @@
+@Integra_V.WebApi_HostAddress = http://localhost:5273
+
+GET {{Integra_V.WebApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
