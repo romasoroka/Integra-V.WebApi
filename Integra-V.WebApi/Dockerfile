@@ -12,10 +12,10 @@ EXPOSE 8081
 FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
-COPY ["Integra-V.WebApi/Integra-V.WebApi.csproj", "Integra-V.WebApi/"]
-COPY ["Integra-V.Application/Integra-V.Application.csproj", "Integra-V.Application/"]
-COPY ["Integra-V.Domain/Integra-V.Domain.csproj", "Integra-V.Domain/"]
-COPY ["Integra-V.Infrastructure/Integra-V.Infrastructure.csproj", "Integra-V.Infrastructure/"]
+COPY ["Integra-V.WebApi.csproj", "./"]
+COPY ["../Integra-V.Application/Integra-V.Application.csproj", "../Integra-V.Application/"]
+COPY ["../Integra-V.Domain/Integra-V.Domain.csproj", "../Integra-V.Domain/"]
+COPY ["../Integra-V.Infrastructure/Integra-V.Infrastructure.csproj", "../Integra-V.Infrastructure/"]
 RUN dotnet restore "./Integra-V.WebApi/Integra-V.WebApi.csproj"
 COPY . .
 WORKDIR "/src/Integra-V.WebApi"
