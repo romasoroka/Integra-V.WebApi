@@ -18,7 +18,7 @@ namespace Integra_V.Infrastructure.Configurations
                    .HasMaxLength(200);
 
             builder.Property(p => p.Price)
-                   .HasColumnType("decimal(18,2)");
+                   .HasColumnType("numeric(18,2)"); 
 
             builder.Property(p => p.ShortDescription)
                    .HasMaxLength(500);
@@ -27,21 +27,21 @@ namespace Integra_V.Infrastructure.Configurations
                    .HasMaxLength(2000);
 
             builder.Property(p => p.SpecificationsJson)
-                   .HasColumnType("nvarchar(max)") 
+                   .HasColumnType("text") 
                    .IsRequired();
 
             builder.HasOne(p => p.Category)
-                    .WithMany(c => c.Products)
-                    .HasForeignKey(p => p.CategoryId)
-                    .OnDelete(DeleteBehavior.Restrict)
-                    .IsRequired(); 
+                   .WithMany(c => c.Products)
+                   .HasForeignKey(p => p.CategoryId)
+                   .OnDelete(DeleteBehavior.Restrict)
+                   .IsRequired();
 
             builder.HasOne(p => p.SubCategory)
                    .WithMany(sc => sc.Products)
                    .HasForeignKey(p => p.SubCategoryId)
-                   .OnDelete(DeleteBehavior.Restrict).
-                    IsRequired();
-
+                   .OnDelete(DeleteBehavior.Restrict)
+                   .IsRequired();
         }
     }
+
 }

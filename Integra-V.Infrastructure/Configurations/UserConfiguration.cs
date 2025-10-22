@@ -14,15 +14,16 @@ namespace Integra_V.Infrastructure.Configurations
 
             builder.Property(u => u.Username)
                    .IsRequired()
-                   .HasMaxLength(100);
+                   .HasColumnType("varchar(100)");
 
             builder.Property(u => u.PasswordHash)
                    .IsRequired()
-                   .HasMaxLength(500);
+                   .HasColumnType("varchar(500)");
 
             builder.Property(u => u.Role)
                    .IsRequired()
-                   .HasMaxLength(50);
+                   .HasColumnType("varchar(50)");
         }
     }
+
 }

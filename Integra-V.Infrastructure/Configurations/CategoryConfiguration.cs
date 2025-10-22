@@ -14,12 +14,13 @@ namespace Integra_V.Infrastructure.Configurations
 
             builder.Property(c => c.Name)
                    .IsRequired()
-                   .HasMaxLength(200);
+                   .HasMaxLength(200); 
 
             builder.HasMany(c => c.SubCategories)
-                      .WithOne(sc => sc.Category)
-                      .HasForeignKey(sc => sc.CategoryId)
-                      .OnDelete(DeleteBehavior.Restrict);
+                   .WithOne(sc => sc.Category)
+                   .HasForeignKey(sc => sc.CategoryId)
+                   .OnDelete(DeleteBehavior.Restrict); 
         }
+
     }
 }

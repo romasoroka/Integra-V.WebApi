@@ -16,14 +16,16 @@ namespace Integra_V.Infrastructure.Configurations
         {
             builder.ToTable("Reviews");
 
-            builder.HasKey(u => u.Id);
+            builder.HasKey(r => r.Id);
 
-            builder.Property(u => u.Description)
+            builder.Property(r => r.Description)
                    .IsRequired()
-                   .HasMaxLength(1000);
-            builder.Property(u => u.ReviewImage)
-                  .IsRequired()
-                  .HasMaxLength(100);
+                   .HasColumnType("varchar(1000)"); 
+
+            builder.Property(r => r.ReviewImage)
+                   .IsRequired()
+                   .HasColumnType("varchar(100)");
         }
     }
+
 }

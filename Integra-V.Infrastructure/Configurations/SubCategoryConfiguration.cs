@@ -19,11 +19,12 @@ namespace Integra_V.Infrastructure.Configurations
 
             builder.Property(sc => sc.Name)
                    .IsRequired()
-                   .HasMaxLength(200);
+                   .HasColumnType("varchar(200)"); 
+
             builder.HasOne(sc => sc.Category)
-                               .WithMany(c => c.SubCategories)
-                               .HasForeignKey(sc => sc.CategoryId)
-                               .OnDelete(DeleteBehavior.Restrict); 
+                   .WithMany(c => c.SubCategories)
+                   .HasForeignKey(sc => sc.CategoryId)
+                   .OnDelete(DeleteBehavior.Restrict);
 
             builder.HasMany(sc => sc.Products)
                    .WithOne(p => p.SubCategory)
@@ -31,4 +32,5 @@ namespace Integra_V.Infrastructure.Configurations
                    .OnDelete(DeleteBehavior.SetNull);
         }
     }
+
 }
